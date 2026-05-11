@@ -156,3 +156,103 @@ li {
         padding: 18px;
     }
 }
+
+.calendar {
+    border-collapse: collapse;
+}
+
+.calendar td, .calendar th {
+    border: 1px solid #ccc;
+    width: 100px;
+    height: 80px;
+    vertical-align: top;
+    padding: 5px;
+}
+
+.study-time {
+    margin-top: 5px;
+    font-size: 0.8em;
+    color: green;
+}
+
+/* ===== カレンダー全体 ===== */
+.calendar {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 8px;
+    margin-top: 20px;
+}
+
+/* 曜日 */
+.calendar th {
+    color: #5f7f78;
+    font-size: 14px;
+    padding-bottom: 10px;
+    font-weight: 700;
+}
+
+/* 日付マス */
+.calendar td {
+    background: #f8fbfa;
+    border: 1px solid #dceee8;
+    border-radius: 18px;
+    width: 90px;
+    height: 90px;
+    vertical-align: top;
+    padding: 10px;
+    transition: 0.2s ease;
+    position: relative;
+}
+
+/* ホバー */
+.calendar td:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(100, 140, 130, 0.12);
+    background: #f1faf7;
+}
+
+/* 日付リンク */
+.calendar td a {
+    text-decoration: none;
+    color: #355c57;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* 勉強時間 */
+.study-time {
+    margin-top: 10px;
+    background: #dff4ec;
+    color: #2d6d60;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    display: inline-block;
+    font-weight: 700;
+}
+
+/* 空白マス */
+.calendar td:empty {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+    .calendar td {
+        width: 44px;
+        height: 70px;
+        padding: 6px;
+        font-size: 12px;
+    }
+
+    .study-time {
+        font-size: 10px;
+        padding: 3px 6px;
+    }
+}
+.calendar td.today {
+    border: 2px solid #84c7b7;
+    background: #effaf6;
+}

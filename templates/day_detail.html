@@ -1,0 +1,13 @@
+<h2>{{ date_str }} の記録</h2>
+
+{% if logs %}
+  {% for log in logs %}
+    <div>
+      {{ log[2] }} - {{ log[0] }} - {{ log[1] }}分
+    </div>
+  {% endfor %}
+{% else %}
+  <p>記録なし</p>
+{% endif %}
+
+<a href="/">← 戻る</a>

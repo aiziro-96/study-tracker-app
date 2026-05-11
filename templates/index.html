@@ -14,8 +14,22 @@
 
 <body>
     <div class="container">
+        <div style="background:#e5e7eb; border-radius:10px; height:20px; width:100%; margin:10px 0;">
+            <div style="
+                width: {{ progress_percent }}%;
+                background:#2563eb;
+                height:100%;
+                border-radius:10px;
+                transition:0.5s;">
+            </div>
+        </div>
+
+        <p>{{ progress_percent }}% 次のレベルまで</p>
 
         <h1>🌱 成長ログアプリ</h1>
+
+        <h2>🏆 Lv {{ level }}</h2>
+        <p>🔥 総XP: {{ total_xp }}</p>
 
         <!-- 入力フォーム -->
         <div class="card">
@@ -52,6 +66,49 @@
         </div>
     </div>
 
+    <div class="calendar-nav">
+        <a href="/?year={{ prev_year }}&month={{ prev_month }}">← 前月</a>
+        <strong>{{ year }}年 {{ month }}月</strong>
+        <a href="/?year={{ next_year }}&month={{ next_month }}">次月 →</a>
+    </div>
+    <!--カレンダー-->
+<h2>{{ year }}年 {{ month }}月</h2>
+
+<table class="calendar">
+  <tr>
+    <th>月</th>
+    <th>火</th>
+    <th>水</th>
+    <th>木</th>
+    <th>金</th>
+    <th>土</th>
+    <th>日</th>
+  </tr>
+
+  {% for week in month_days %}
+  <tr>
+    {% for day in week %}
+      {% if day == 0 %}
+        <td></td>
+      {% else %}
+        {% set date_str = "%04d-%02d-%02d"|format(year, month, day) %}
+        <td class="{% if date_str == today_str %}today{% endif %}">
+
+          <a href="/day/{{ date_str }}">
+            {{ day }}
+          </a>
+
+          {% if date_str in daily_totals %}
+            <div class="study-time">
+              {{ daily_totals[date_str] }}分
+            </div>
+          {% endif %}
+        </td>
+      {% endif %}
+    {% endfor %}
+  </tr>
+  {% endfor %}
+</table>
         <!-- カテゴリ別合計 -->
         <div class="card">
             <h2>カテゴリ別合計</h2>
